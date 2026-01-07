@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debt Recovery Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>💰 Debt Recovery Prediction</h1>
+    <p class="subtitle">ML-powered prediction using XGBoost</p>
+
+    <form method="POST" action="/predict">
+
+        <div class="grid">
+            <input type="number" step="0.01" name="Debt_Amount" placeholder="Debt Amount" required>
+            <input type="number" name="Days_Past_Due" placeholder="Days Past Due" required>
+
+            <select name="Previous_Behavior" required>
+                <option value="">Previous Behavior</option>
+                <option>Good</option>
+                <option>Average</option>
+                <option>Bad</option>
+            </select>
+
+            <input type="number" name="Contact_Attempts" placeholder="Contact Attempts" required>
+
+            <select name="Region" required>
+                <option value="">Region</option>
+                <option>North</option>
+                <option>South</option>
+                <option>East</option>
+                <option>West</option>
+            </select>
+
+            <select name="Business_Type" required>
+                <option value="">Business Type</option>
+                <option>Individual</option>
+                <option>SME</option>
+                <option>Enterprise</option>
+            </select>
+
+            <select name="Channel" required>
+                <option value="">Contact Channel</option>
+                <option>Phone</option>
+                <option>Email</option>
+                <option>SMS</option>
+                <option>WhatsApp</option>
+            </select>
+
+            <input type="number" name="Credit_Score" placeholder="Credit Score" required>
+        </div>
+
+        <button type="submit">Predict Recovery</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Prediction Result</h2>
+        <p><strong>Target Recovered:</strong> {{ prediction }}</p>
+        <p><strong>Recovery Probability:</strong> {{ probability }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
